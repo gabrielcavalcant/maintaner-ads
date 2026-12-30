@@ -6,9 +6,6 @@ export class ApiRequest {
   })
 
   async ApiRequest(endpoint: string, payload: object) {
-    const fullUrl = `${this.Api.defaults.baseURL}${endpoint}` 
-    console.log('Calling API URL:', fullUrl)
-    console.log('Payload:', payload) 
     try {
       const response = await this.Api.post(endpoint, payload, {
         headers: {

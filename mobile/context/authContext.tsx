@@ -39,59 +39,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
-  const autoLogin = async (values: {
-    email: string
-    password: string
-  }): Promise<{ success: boolean; message?: string; error?: any }> => {
-    const API = new ApiRequest()
-    const { email, password } = values
-
-    try {
-      const response: AxiosResponse<AuthToken> = await API.ApiRequest(
-        '/auth/signin',
-        {
-          email,
-          hash: password,
-        },
-      )
-
-      const data = response.data
-      console.log("data",data)
-
-      if (data?.statusCode === 403 || data?.statusCode === 401) {
-        return { success: false, message: 'Email ou senha incorretos.' }
-      }
-
-      const token: string = data?.accessToken
-      const permissions = data?.permission
-
-      if (token) {
-        const userData = {
-          ...jwtDecode(token),
-          permission: permissions,
-        } as User
-        setUser(userData)
-
-        const session = JSON.stringify({
-          ...response,
-          permission: userData.permission,
-        })
-
-        await AsyncStorage.setItem('session', session)
-        return { success: true }
-      } else {
-        return { success: false, message: 'Login falhou.' }
-      }
-    } catch (error) {
-      console.log(error)
-      return { success: false, message: 'Erro no servidor.', error }
-    }
-  }
-
-  useEffect(() => {
-    autoLogin({ email: 'admin@gmail.com', password: '123' })
-  }, [])
-
   const signIn = async (values: {
     email: string
     password: string
@@ -107,7 +54,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
           hash: password,
         },
       )
-      console.log(response);
 
       const data = response.data
 

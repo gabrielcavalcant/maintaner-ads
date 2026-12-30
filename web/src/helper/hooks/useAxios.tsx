@@ -38,7 +38,6 @@ export const useAxios = (): AxiosInstance => {
       const decryptedSession = decryptData(encryptedSession);
       const parsedSession: AuthToken = JSON.parse(decryptedSession);
       const decodedToken = jwtDecode(parsedSession.accessToken);
-      console.log('token decodificado: ',decodedToken);
 
       if (new Date() > new Date(Number(decodedToken.exp) * 1000)) {
         try {
