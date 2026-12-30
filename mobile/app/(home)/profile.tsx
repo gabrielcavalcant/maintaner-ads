@@ -5,7 +5,7 @@ import { Appearance, Text, View, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Moon, Sun } from '@/components/icons'
 import * as Haptics from 'expo-haptics'
-import { useTheme } from '../theme'
+import { useTheme } from '@/constants/theme'
 import Header from '@/components/header'
 
 function getInitials(name: string) {

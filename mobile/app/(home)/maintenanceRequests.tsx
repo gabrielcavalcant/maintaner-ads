@@ -8,7 +8,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native'
-import { useTheme } from '../theme' 
+import { useTheme } from '@/constants/theme' 
 import Input from '@/components/ui/input'
 import Button from '@/components/ui/button'
 import GoBack from '@/components/go-back'

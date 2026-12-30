@@ -16,7 +16,7 @@ import Input from '@/components/ui/input'
 import Toast from 'react-native-root-toast'
 import Logo from '@/components/logo'
 import * as Haptics from 'expo-haptics'
-import { useTheme } from '../theme'
+import { useTheme } from '@/constants/theme'
 
 const formSchema = z.object({
   email: z

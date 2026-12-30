@@ -55,7 +55,7 @@ type FormOutput = {
 
 interface Props {
   fields: Field[];
-  onSubmit: (formValues: FormOutput) => { success: boolean };
+  onSubmit: (formValues: FormOutput) => { success: boolean } | void;
   onOpenChange?: (open: boolean) => void;
   children: ReactNode;
   validationSchema: z.ZodObject<any>;
@@ -125,7 +125,7 @@ export default function CreationModal({
 
   const handleSubmit = async (values: z.infer<any>) => {
     const result = await onSubmit(values);
-    if (result.success) {
+    if (result?.success) {
       setOpen(false);
       form.reset();
     }

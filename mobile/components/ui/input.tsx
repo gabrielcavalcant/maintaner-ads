@@ -1,4 +1,4 @@
-import { useTheme } from '@/app/theme'
+import { useTheme } from '@/constants/theme'
 import React from 'react'
 import { TextInput, TextInputProps, StyleSheet } from 'react-native'
 

@@ -3,7 +3,7 @@ import React from 'react'
 import Button from './ui/button'
 import { ArrowLeftFromLine } from 'lucide-react-native'
 import { useRouter } from 'expo-router'
-import { useTheme } from '@/app/theme'
+import { useTheme } from '@/constants/theme'
 
 export default function GoBack() {
   const router = useRouter()

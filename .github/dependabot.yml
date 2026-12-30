@@ -1,0 +1,40 @@
+# Atualizações semanais de dependências, agrupadas em um PR por pasta.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      web:
+        update-types: [minor, patch]
+      web-seguranca:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /mobile
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      mobile:
+        update-types: [minor, patch]
+      mobile-seguranca:
+        applies-to: security-updates
+        patterns: ["*"]
+    # O Expo fixa a versão destes pacotes a cada SDK. Eles sobem juntos,
+    # com `npx expo install expo@latest --fix`.
+    ignore:
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: "react-native*"
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      - dependency-name: "expo*"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

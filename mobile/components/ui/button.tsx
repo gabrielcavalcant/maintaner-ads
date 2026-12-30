@@ -1,10 +1,13 @@
-import { useTheme } from '@/app/theme'
+import { useTheme } from '@/constants/theme'
 import React, { ReactNode } from 'react'
-import { Text, View, ViewProps, StyleSheet } from 'react-native'
 import {
+  Text,
+  View,
+  ViewProps,
+  StyleSheet,
   TouchableOpacity,
   TouchableOpacityProps,
-} from 'react-native-gesture-handler'
+} from 'react-native'
 
 interface ButtonProps extends TouchableOpacityProps {
   children: ReactNode

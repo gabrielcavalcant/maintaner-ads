@@ -9,11 +9,10 @@ import {
   Component,
   Users,
 } from '@/components/icons'
-import { useRoute } from '@react-navigation/native'
 import { Href, usePathname, useRouter } from 'expo-router'
 import { useEffect } from 'react'
 import { LucideIcon } from 'lucide-react-native'
-import { useTheme } from '@/app/theme' // ajuste o caminho conforme necessário
+import { useTheme } from '@/constants/theme' // ajuste o caminho conforme necessário
 import * as Haptics from 'expo-haptics'
 
 export default function NavigationBar() {
@@ -62,7 +61,7 @@ const styles = StyleSheet.create({
 })
 
 type IconProps = {
-  route: Href<string | object>
+  route: Href
   IconComp: LucideIcon
   label?: string
 }
@@ -72,11 +71,11 @@ function Icon({ route, IconComp, label }: IconProps) {
   const { colors } = useTheme()
   const pathname = usePathname()
 
-  const getIconColor = (path: Href<string | object>) => {
+  const getIconColor = (path: Href) => {
     return pathname === path ? colors.primary : colors.foreground
   }
 
-  const handleNavigation = (path: Href<string | object>) => {
+  const handleNavigation = (path: Href) => {
     router.navigate(path)
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
   }
