@@ -1,7 +1,7 @@
 import React from 'react'
 import { Text, View, StyleSheet } from 'react-native'
 import { useRouter } from 'expo-router'
-import { useTheme } from '../theme' // Supondo que você já tenha o useTheme implementado
+import { useTheme } from '@/constants/theme' // Supondo que você já tenha o useTheme implementado
 import Button from '@/components/ui/button'
 import { ArrowLeftFromLine } from 'lucide-react-native'
 import GoBack from '@/components/go-back'

@@ -15,7 +15,7 @@ import Button from '@/components/ui/button'
 import Input from '@/components/ui/input'
 import { Hammer } from '@/components/icons'
 import Toast from 'react-native-root-toast'
-import { useTheme } from '../theme'
+import { useTheme } from '@/constants/theme'
 
 const formSchema = z
   .object({

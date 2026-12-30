@@ -9,7 +9,6 @@ import React, {
 } from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { jwtDecode } from 'jwt-decode'
-import { useNavigation } from '@react-navigation/native'
 import { AuthToken, User } from '@/types'
 import { ApiRequest } from '@/lib/request.module'
 import { router } from 'expo-router'
@@ -39,7 +38,6 @@ const AuthContext = createContext<AuthContextProps | undefined>(undefined)
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
-  const navigation = useNavigation()
 
   const autoLogin = async (values: {
     email: string
@@ -195,7 +193,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(null)
     await AsyncStorage.removeItem('session')
     router.replace('/(auth)/sign-in')
-  }, [navigation])
+  }, [])
 
   useEffect(() => {
     const checkSession = async () => {

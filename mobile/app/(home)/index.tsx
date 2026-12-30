@@ -1,7 +1,7 @@
 import Header from '@/components/header'
 import React from 'react'
 import { Text, View, ScrollView, StyleSheet } from 'react-native'
-import { useTheme } from '../theme' // Ajuste o caminho conforme necessário
+import { useTheme } from '@/constants/theme' // Ajuste o caminho conforme necessário
 
 const recentMaintenances = [
   {

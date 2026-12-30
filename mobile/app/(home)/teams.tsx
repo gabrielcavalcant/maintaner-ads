@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text, View, ScrollView, StyleSheet } from 'react-native'
-import { useTheme } from '../theme' // ajuste o caminho conforme necessário
+import { useTheme } from '@/constants/theme' // ajuste o caminho conforme necessário
 import Header from '@/components/header'
 
 const teams = [

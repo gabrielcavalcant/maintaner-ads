@@ -1,9 +1,14 @@
 import { useRouter } from 'expo-router'
 import React from 'react'
-import { Text, View, FlatList, StyleSheet } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
+import {
+  Text,
+  View,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useTheme } from '../theme'
+import { useTheme } from '@/constants/theme'
 import Header from '@/components/header'
 
 const motorcycles = [
