@@ -54,7 +54,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
           hash: password,
         });
 
-        console.log(response);
 
         if (response?.statusCode === 403) {
           reject({ success: false, message: "Email ou senha incorretos." });
